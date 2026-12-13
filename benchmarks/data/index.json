@@ -1,0 +1,164 @@
+[
+ {
+  "file": "loan_application_sop.docx",
+  "process": "loan_application",
+  "domain": "Banking",
+  "format": "sop.docx"
+ },
+ {
+  "file": "loan_application_routes.csv",
+  "process": "loan_application",
+  "domain": "Banking",
+  "format": "routes.csv"
+ },
+ {
+  "file": "loan_application_flow.png",
+  "process": "loan_application",
+  "domain": "Banking",
+  "format": "flow.png"
+ },
+ {
+  "file": "patient_admission_sop.pdf",
+  "process": "patient_admission",
+  "domain": "Healthcare",
+  "format": "sop.pdf"
+ },
+ {
+  "file": "patient_admission_prose.txt",
+  "process": "patient_admission",
+  "domain": "Healthcare",
+  "format": "prose.txt"
+ },
+ {
+  "file": "patient_admission_flow.png",
+  "process": "patient_admission",
+  "domain": "Healthcare",
+  "format": "flow.png"
+ },
+ {
+  "file": "software_release_sop.txt",
+  "process": "software_release",
+  "domain": "Software",
+  "format": "sop.txt"
+ },
+ {
+  "file": "software_release_routes.csv",
+  "process": "software_release",
+  "domain": "Software",
+  "format": "routes.csv"
+ },
+ {
+  "file": "software_release_prose.txt",
+  "process": "software_release",
+  "domain": "Software",
+  "format": "prose.txt"
+ },
+ {
+  "file": "insurance_claim_sop.docx",
+  "process": "insurance_claim",
+  "domain": "Insurance",
+  "format": "sop.docx"
+ },
+ {
+  "file": "insurance_claim_flow.png",
+  "process": "insurance_claim",
+  "domain": "Insurance",
+  "format": "flow.png"
+ },
+ {
+  "file": "insurance_claim_prose.txt",
+  "process": "insurance_claim",
+  "domain": "Insurance",
+  "format": "prose.txt"
+ },
+ {
+  "file": "it_access_request_sop.pdf",
+  "process": "it_access_request",
+  "domain": "IT",
+  "format": "sop.pdf"
+ },
+ {
+  "file": "it_access_request_routes.csv",
+  "process": "it_access_request",
+  "domain": "IT",
+  "format": "routes.csv"
+ },
+ {
+  "file": "building_permit_sop.txt",
+  "process": "building_permit",
+  "domain": "Construction",
+  "format": "sop.txt"
+ },
+ {
+  "file": "building_permit_flow.png",
+  "process": "building_permit",
+  "domain": "Construction",
+  "format": "flow.png"
+ },
+ {
+  "file": "building_permit_prose.txt",
+  "process": "building_permit",
+  "domain": "Construction",
+  "format": "prose.txt"
+ },
+ {
+  "file": "lab_sample_sop.docx",
+  "process": "lab_sample",
+  "domain": "Research",
+  "format": "sop.docx"
+ },
+ {
+  "file": "lab_sample_routes.csv",
+  "process": "lab_sample",
+  "domain": "Research",
+  "format": "routes.csv"
+ },
+ {
+  "file": "customer_refund_sop.pdf",
+  "process": "customer_refund",
+  "domain": "Retail",
+  "format": "sop.pdf"
+ },
+ {
+  "file": "customer_refund_flow.png",
+  "process": "customer_refund",
+  "domain": "Retail",
+  "format": "flow.png"
+ },
+ {
+  "file": "customer_refund_prose.txt",
+  "process": "customer_refund",
+  "domain": "Retail",
+  "format": "prose.txt"
+ },
+ {
+  "file": "recruitment_sop.txt",
+  "process": "recruitment",
+  "domain": "HR",
+  "format": "sop.txt"
+ },
+ {
+  "file": "recruitment_routes.csv",
+  "process": "recruitment",
+  "domain": "HR",
+  "format": "routes.csv"
+ },
+ {
+  "file": "recruitment_prose.txt",
+  "process": "recruitment",
+  "domain": "HR",
+  "format": "prose.txt"
+ },
+ {
+  "file": "maintenance_order_sop.docx",
+  "process": "maintenance_order",
+  "domain": "Manufacturing",
+  "format": "sop.docx"
+ },
+ {
+  "file": "maintenance_order_flow.png",
+  "process": "maintenance_order",
+  "domain": "Manufacturing",
+  "format": "flow.png"
+ }
+]

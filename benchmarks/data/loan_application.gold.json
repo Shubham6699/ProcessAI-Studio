@@ -1,0 +1,49 @@
+{
+ "file": null,
+ "domain": "Banking",
+ "start": "Submit the loan application online",
+ "activities": [
+  "Submit the loan application online",
+  "Verify the identity documents",
+  "Prepare the loan offer",
+  "Send a rejection letter",
+  "Sign the loan agreement",
+  "Disburse the funds to the applicant account"
+ ],
+ "decisions": [
+  "Credit score above 650?"
+ ],
+ "edges": [
+  [
+   "Submit the loan application online",
+   "Verify the identity documents",
+   ""
+  ],
+  [
+   "Verify the identity documents",
+   "Credit score above 650?",
+   ""
+  ],
+  [
+   "Credit score above 650?",
+   "Prepare the loan offer",
+   "yes"
+  ],
+  [
+   "Prepare the loan offer",
+   "Sign the loan agreement",
+   ""
+  ],
+  [
+   "Credit score above 650?",
+   "Send a rejection letter",
+   "no"
+  ],
+  [
+   "Sign the loan agreement",
+   "Disburse the funds to the applicant account",
+   ""
+  ]
+ ],
+ "title": "Personal Loan Application"
+}

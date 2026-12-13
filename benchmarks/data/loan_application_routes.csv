@@ -1,0 +1,8 @@
+Step,Activity,Role,Next
+1,Submit the loan application online,Applicant,2
+2,Verify the identity documents,Loan Officer,3
+3,Credit score above 650?,Credit Analyst,6 (yes); 7 (no)
+4,Sign the loan agreement,Applicant,5
+5,Disburse the funds to the applicant account,Operations,end
+6,Prepare the loan offer,Credit Analyst,4
+7,Send a rejection letter,Credit Analyst,end

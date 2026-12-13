@@ -1,0 +1,13 @@
+{
+  "file": "incident_triage_flowchart.png",
+  "note": "Image-only input: needs a vision model. The offline engine is expected to score 0 here.",
+  "activities": ["Receive incident ticket", "Page on-call engineer", "Add to support queue", "Resolve and close ticket"],
+  "decisions": ["Is it critical?"],
+  "edges": [
+    ["Receive incident ticket", "Is it critical?"],
+    ["Is it critical?", "Page on-call engineer", "yes"],
+    ["Is it critical?", "Add to support queue", "no"],
+    ["Page on-call engineer", "Resolve and close ticket"],
+    ["Add to support queue", "Resolve and close ticket"]
+  ]
+}

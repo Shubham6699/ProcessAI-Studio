@@ -1,0 +1,6 @@
+Warehouse returns checklist (local copy, 2023)
+
+1. Receive the returned equipment and log the RMA in the inventory system.
+2. Issue a credit note to the customer.
+3. Inspect the returned equipment for damage and function.
+4. Notify the customer that the return is closed.

@@ -1,0 +1,7 @@
+Employee onboarding checklist (HR)
+
+- HR: Send the offer letter and collect the signed contract.
+- IT: Create user accounts and prepare the laptop.
+- Facilities: Issue the access badge.
+- Manager: Hold the first-day welcome meeting.
+- HR: Schedule the 30-day check-in.

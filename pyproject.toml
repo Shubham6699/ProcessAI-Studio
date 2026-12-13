@@ -1,0 +1,21 @@
+[project]
+name = "processai-studio"
+dynamic = ["version"]
+description = "Evidence-backed process models (flowcharts, BPMN) from heterogeneous documents"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B905"]
+
+[tool.setuptools.dynamic]
+version = { attr = "processai.__version__" }

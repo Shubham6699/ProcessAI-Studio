@@ -1,0 +1,7 @@
+Building Permit
+
+1. Architect: Prepare the construction drawings.
+2. Owner: Submit the permit application to the municipality.
+3. Plan Reviewer: Review the drawings against the building code.
+4. Plan Reviewer: Determine whether corrections are required. If corrections are required, request revised drawings from the architect and return to step 1. If not, issue the building permit.
+5. Inspector: Schedule the foundation inspection.

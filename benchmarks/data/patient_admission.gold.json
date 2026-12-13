@@ -1,0 +1,54 @@
+{
+ "file": null,
+ "domain": "Healthcare",
+ "start": "Record the patient vital signs",
+ "activities": [
+  "Record the patient vital signs",
+  "Move the patient to the resuscitation room",
+  "Assign the patient to the waiting area",
+  "Examine the patient",
+  "Order the diagnostic tests",
+  "Decide on admission or discharge"
+ ],
+ "decisions": [
+  "Patient in critical condition?"
+ ],
+ "edges": [
+  [
+   "Record the patient vital signs",
+   "Patient in critical condition?",
+   ""
+  ],
+  [
+   "Patient in critical condition?",
+   "Move the patient to the resuscitation room",
+   "yes"
+  ],
+  [
+   "Move the patient to the resuscitation room",
+   "Examine the patient",
+   ""
+  ],
+  [
+   "Patient in critical condition?",
+   "Assign the patient to the waiting area",
+   "no"
+  ],
+  [
+   "Assign the patient to the waiting area",
+   "Examine the patient",
+   ""
+  ],
+  [
+   "Examine the patient",
+   "Order the diagnostic tests",
+   ""
+  ],
+  [
+   "Order the diagnostic tests",
+   "Decide on admission or discharge",
+   ""
+  ]
+ ],
+ "title": "Emergency Patient Admission"
+}

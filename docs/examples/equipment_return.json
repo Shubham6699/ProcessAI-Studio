@@ -1,0 +1,367 @@
+{
+  "schema_version": "0.4.0",
+  "title": "Acme Field Services - SOP-RET-004",
+  "mode": "reconstruct",
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Start",
+      "type": "start",
+      "lane": null,
+      "description": "",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "n2",
+      "label": "Receive the return request from the customer",
+      "type": "task",
+      "lane": "Customer Service",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b1",
+          "quote": "Receive the return request from the customer.",
+          "locator": "page 1",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n3",
+      "label": "Item is under warranty?",
+      "type": "decision",
+      "lane": "Customer Service",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b1",
+          "quote": "Check whether the item is under warranty.",
+          "locator": "page 1",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n4",
+      "label": "Issue a return authorization number (RMA)",
+      "type": "task",
+      "lane": "Customer Service",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b1",
+          "quote": "Issue a return authorization number (RMA).",
+          "locator": "page 1",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n5",
+      "label": "Receive the returned equipment and log the RMA in the inventory system",
+      "type": "task",
+      "lane": "Warehouse Clerk",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b1",
+          "quote": "Receive the returned equipment and log the RMA in the inventory system.",
+          "locator": "page 1",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n6",
+      "label": "Inspect the returned equipment for damage and function",
+      "type": "task",
+      "lane": "Quality Inspector",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "Inspect the returned equipment for damage and function.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n7",
+      "label": "Unit is repairable?",
+      "type": "decision",
+      "lane": "Quality Inspector",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "Decide whether the unit is repairable.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n8",
+      "label": "Issue a credit note to the customer",
+      "type": "task",
+      "lane": "Finance",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "Issue a credit note to the customer.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n9",
+      "label": "Notify the customer that the return is closed",
+      "type": "task",
+      "lane": "Customer Service",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "Notify the customer that the return is closed.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n10",
+      "label": "Send a repair quotation to the customer",
+      "type": "task",
+      "lane": "Customer Service",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b1",
+          "quote": "If the item is not under warranty, send a repair quotation to the customer and end the process.",
+          "locator": "page 1",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n11",
+      "label": "End",
+      "type": "end",
+      "lane": null,
+      "description": "",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "n12",
+      "label": "Send it to the repair workshop",
+      "type": "task",
+      "lane": "Quality Inspector",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "If the unit is repairable, send it to the repair workshop and return to step 5 after repair.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "n13",
+      "label": "Scrap the unit and record the disposal",
+      "type": "task",
+      "lane": "Quality Inspector",
+      "description": "",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "Otherwise, scrap the unit and record the disposal.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n10",
+      "condition": "no",
+      "kind": "control",
+      "evidence": [
+        {
+          "block_id": "S1-b1",
+          "quote": "If the item is not under warranty, send a repair quotation to the customer and end the process.",
+          "locator": "page 1",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "e4",
+      "source": "n10",
+      "target": "n11",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e5",
+      "source": "n3",
+      "target": "n4",
+      "condition": "yes",
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e6",
+      "source": "n4",
+      "target": "n5",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e7",
+      "source": "n5",
+      "target": "n6",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e8",
+      "source": "n6",
+      "target": "n7",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e9",
+      "source": "n7",
+      "target": "n12",
+      "condition": "yes",
+      "kind": "control",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "If the unit is repairable, send it to the repair workshop and return to step 5 after repair.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "e10",
+      "source": "n12",
+      "target": "n6",
+      "condition": null,
+      "kind": "control",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "If the unit is repairable, send it to the repair workshop and return to step 5 after repair.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "e11",
+      "source": "n7",
+      "target": "n13",
+      "condition": "no",
+      "kind": "control",
+      "evidence": [
+        {
+          "block_id": "S1-b2",
+          "quote": "Otherwise, scrap the unit and record the disposal.",
+          "locator": "page 2",
+          "verified": true
+        }
+      ],
+      "evidence_status": "supported"
+    },
+    {
+      "id": "e12",
+      "source": "n13",
+      "target": "n8",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e13",
+      "source": "n8",
+      "target": "n9",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    },
+    {
+      "id": "e14",
+      "source": "n9",
+      "target": "n11",
+      "condition": null,
+      "kind": "control",
+      "evidence": [],
+      "evidence_status": "derived"
+    }
+  ],
+  "open_questions": [],
+  "revision": 1,
+  "review_status": "draft",
+  "review_history": [],
+  "provenance": {
+    "provider": "offline-rules",
+    "model_id": "rules-v2",
+    "prompt_version": "extract-v4.1",
+    "generated_at": "2026-12-10T17:52:25+00:00"
+  }
+}

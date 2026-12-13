@@ -1,0 +1,54 @@
+{
+ "file": null,
+ "domain": "HR",
+ "start": "Approve the job requisition",
+ "activities": [
+  "Approve the job requisition",
+  "Publish the job advertisement",
+  "Screen the applications",
+  "Interview the shortlisted candidates",
+  "Send the job offer",
+  "Repost the job advertisement"
+ ],
+ "decisions": [
+  "Suitable candidate found?"
+ ],
+ "edges": [
+  [
+   "Approve the job requisition",
+   "Publish the job advertisement",
+   ""
+  ],
+  [
+   "Publish the job advertisement",
+   "Screen the applications",
+   ""
+  ],
+  [
+   "Screen the applications",
+   "Interview the shortlisted candidates",
+   ""
+  ],
+  [
+   "Interview the shortlisted candidates",
+   "Suitable candidate found?",
+   ""
+  ],
+  [
+   "Suitable candidate found?",
+   "Send the job offer",
+   "yes"
+  ],
+  [
+   "Suitable candidate found?",
+   "Repost the job advertisement",
+   "no"
+  ],
+  [
+   "Repost the job advertisement",
+   "Screen the applications",
+   ""
+  ]
+ ],
+ "title": "Recruitment"
+}

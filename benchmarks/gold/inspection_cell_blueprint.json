@@ -1,0 +1,16 @@
+{
+  "file": "inspection_cell_blueprint.pdf",
+  "note": "Material-flow layout read as a procedure; written by hand from the drawing.",
+  "activities": ["Receiving dock: unload pallets", "Visual inspection: check surface defects", "CMM measurement: measure critical dimensions",
+                 "Packing: label and pack passed parts", "Rework bench: repair failed parts", "Quarantine cage: hold scrap"],
+  "decisions": ["Measurement result PASS or FAIL?"],
+  "edges": [
+    ["Receiving dock: unload pallets", "Visual inspection: check surface defects"],
+    ["Visual inspection: check surface defects", "CMM measurement: measure critical dimensions"],
+    ["CMM measurement: measure critical dimensions", "Measurement result PASS or FAIL?"],
+    ["Measurement result PASS or FAIL?", "Packing: label and pack passed parts", "PASS"],
+    ["Measurement result PASS or FAIL?", "Rework bench: repair failed parts", "FAIL"],
+    ["Rework bench: repair failed parts", "Visual inspection: check surface defects"],
+    ["Rework bench: repair failed parts", "Quarantine cage: hold scrap"]
+  ]
+}

@@ -1,0 +1,14 @@
+[server]
+maxUploadSize = 25  # MB per file (matches processai.ingest.LIMITS)
+enableXsrfProtection = true
+
+[client]
+toolbarMode = "viewer"  # no Deploy or developer menu
+showErrorDetails = "none"  # never show tracebacks (they can contain file content)
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#1D4ED8"
+base = "light"

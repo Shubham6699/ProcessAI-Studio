@@ -1,0 +1,7 @@
+Recruitment
+
+1. Hiring Manager: Approve the job requisition.
+2. Recruiter: Publish the job advertisement.
+3. Recruiter: Screen the applications.
+4. Hiring Manager: Interview the shortlisted candidates.
+5. Hiring Manager: Check whether a suitable candidate is found. If a suitable candidate is found, send the job offer and end the process. Otherwise, repost the job advertisement and return to step 3.

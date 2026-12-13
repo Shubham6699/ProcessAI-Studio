@@ -1,0 +1,60 @@
+{
+ "file": null,
+ "domain": "Software",
+ "start": "Merge the feature branch into main",
+ "activities": [
+  "Merge the feature branch into main",
+  "Run the automated test suite",
+  "Build the release artifact",
+  "Notify the developer about the failure",
+  "Deploy the artifact to staging",
+  "Run the smoke tests on staging",
+  "Deploy the release to production"
+ ],
+ "decisions": [
+  "All tests pass?"
+ ],
+ "edges": [
+  [
+   "Merge the feature branch into main",
+   "Run the automated test suite",
+   ""
+  ],
+  [
+   "Run the automated test suite",
+   "All tests pass?",
+   ""
+  ],
+  [
+   "All tests pass?",
+   "Build the release artifact",
+   "yes"
+  ],
+  [
+   "Build the release artifact",
+   "Deploy the artifact to staging",
+   ""
+  ],
+  [
+   "All tests pass?",
+   "Notify the developer about the failure",
+   "no"
+  ],
+  [
+   "Notify the developer about the failure",
+   "Merge the feature branch into main",
+   ""
+  ],
+  [
+   "Deploy the artifact to staging",
+   "Run the smoke tests on staging",
+   ""
+  ],
+  [
+   "Run the smoke tests on staging",
+   "Deploy the release to production",
+   ""
+  ]
+ ],
+ "title": "Software Release"
+}

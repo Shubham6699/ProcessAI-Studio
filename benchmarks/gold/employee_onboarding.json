@@ -1,0 +1,12 @@
+{
+  "file": "employee_onboarding.txt",
+  "note": "The checklist does not state ordering; a sequential reading is assumed for scoring.",
+  "activities": ["Send offer letter and collect signed contract", "Create user accounts and prepare laptop", "Issue access badge", "Hold first-day welcome meeting", "Schedule 30-day check-in"],
+  "decisions": [],
+  "edges": [
+    ["Send offer letter and collect signed contract", "Create user accounts and prepare laptop"],
+    ["Create user accounts and prepare laptop", "Issue access badge"],
+    ["Issue access badge", "Hold first-day welcome meeting"],
+    ["Hold first-day welcome meeting", "Schedule 30-day check-in"]
+  ]
+}

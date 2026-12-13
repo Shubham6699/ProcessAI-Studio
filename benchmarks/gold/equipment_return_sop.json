@@ -1,0 +1,29 @@
+{
+  "file": "equipment_return_sop.pdf",
+  "note": "Written by hand from the SOP text, independently of any model output.",
+  "activities": [
+    "Receive return request",
+    "Send repair quotation to customer",
+    "Issue return authorization number (RMA)",
+    "Receive returned equipment and log RMA",
+    "Inspect equipment for damage and function",
+    "Send unit to repair workshop",
+    "Scrap unit and record disposal",
+    "Issue credit note",
+    "Notify customer that return is closed"
+  ],
+  "decisions": ["Item under warranty?", "Unit repairable?"],
+  "edges": [
+    ["Receive return request", "Item under warranty?"],
+    ["Item under warranty?", "Send repair quotation to customer", "no"],
+    ["Item under warranty?", "Issue return authorization number (RMA)", "yes"],
+    ["Issue return authorization number (RMA)", "Receive returned equipment and log RMA"],
+    ["Receive returned equipment and log RMA", "Inspect equipment for damage and function"],
+    ["Inspect equipment for damage and function", "Unit repairable?"],
+    ["Unit repairable?", "Send unit to repair workshop", "yes"],
+    ["Send unit to repair workshop", "Inspect equipment for damage and function"],
+    ["Unit repairable?", "Scrap unit and record disposal", "no"],
+    ["Scrap unit and record disposal", "Issue credit note"],
+    ["Issue credit note", "Notify customer that return is closed"]
+  ]
+}

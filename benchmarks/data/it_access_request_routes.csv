@@ -1,0 +1,7 @@
+Step,Activity,Role,Next
+1,Request access in the service desk portal,Employee,2
+2,Manager approves request?,Line Manager,3 (yes); 6 (no)
+3,Review the requested permissions,IT Security,4
+4,Create the user role,IT Administrator,5
+5,Notify the employee that access is granted,Service Desk,end
+6,Close the ticket as rejected,Line Manager,end

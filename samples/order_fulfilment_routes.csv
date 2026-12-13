@@ -1,0 +1,7 @@
+Step,Activity,Role,Next
+1,Receive customer order,Sales,2
+2,Is the item in stock?,Warehouse,3 (yes); 5 (no)
+3,Pick and pack items,Warehouse,4
+4,Ship order and send tracking number,Logistics,end
+5,Place backorder with supplier,Purchasing,6
+6,Inform customer about delay,Sales,3

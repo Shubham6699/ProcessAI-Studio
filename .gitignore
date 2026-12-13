@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local environment (created by install.bat / install.sh)
+.venv/
+venv/
+
+# Secrets and keys: never commit
+.env
+.env.*
+*.key
+.streamlit/secrets.toml
+
+# Outputs
+out/
+dist/
+build/
+
+# Tools
+.superpowers/
+node_modules/
+.DS_Store
+Thumbs.db

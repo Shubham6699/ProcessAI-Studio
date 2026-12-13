@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install Graphviz and OpenCV runtime libs
+        run: sudo apt-get update && sudo apt-get install -y graphviz libgl1 libglib2.0-0 fonts-dejavu-core
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -v
+      - name: Offline benchmark
+        run: python -m benchmarks.run_benchmark
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate BPMN exports with bpmn-moddle
+        run: |
+          PYTHONPATH=. python scripts/export_bpmn_samples.py out/bpmn
+          npm install --no-save bpmn-moddle@9
+          node scripts/validate_bpmn.mjs out/bpmn/*.bpmn | tee bpmn.log
+          ! grep -q FAIL bpmn.log

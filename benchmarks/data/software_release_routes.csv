@@ -1,0 +1,9 @@
+Step,Activity,Role,Next
+1,Merge the feature branch into main,Developer,2
+2,Run the automated test suite,CI Server,3
+3,All tests pass?,CI Server,7 (yes); 8 (no)
+4,Deploy the artifact to staging,Release Manager,5
+5,Run the smoke tests on staging,QA Engineer,6
+6,Deploy the release to production,Release Manager,end
+7,Build the release artifact,CI Server,4
+8,Notify the developer about the failure,CI Server,1

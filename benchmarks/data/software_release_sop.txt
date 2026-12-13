@@ -1,0 +1,8 @@
+Software Release
+
+1. Developer: Merge the feature branch into main.
+2. CI Server: Run the automated test suite.
+3. CI Server: Check whether all tests pass. If all tests pass, build the release artifact. Otherwise, notify the developer about the failure and return to step 1.
+4. Release Manager: Deploy the artifact to staging.
+5. QA Engineer: Run the smoke tests on staging.
+6. Release Manager: Deploy the release to production.

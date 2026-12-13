@@ -1,0 +1,5 @@
+# Windows scripts are stored with CRLF line endings exactly as cmd.exe needs them,
+# so every download (ZIP, release, clone) works without conversion.
+*.bat -text
+*.ps1 -text
+*.sh text eol=lf

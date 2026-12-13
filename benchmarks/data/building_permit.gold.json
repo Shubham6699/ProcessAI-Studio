@@ -1,0 +1,54 @@
+{
+ "file": null,
+ "domain": "Construction",
+ "start": "Prepare the construction drawings",
+ "activities": [
+  "Prepare the construction drawings",
+  "Submit the permit application to the municipality",
+  "Review the drawings against the building code",
+  "Request revised drawings from the architect",
+  "Issue the building permit",
+  "Schedule the foundation inspection"
+ ],
+ "decisions": [
+  "Corrections required?"
+ ],
+ "edges": [
+  [
+   "Prepare the construction drawings",
+   "Submit the permit application to the municipality",
+   ""
+  ],
+  [
+   "Submit the permit application to the municipality",
+   "Review the drawings against the building code",
+   ""
+  ],
+  [
+   "Review the drawings against the building code",
+   "Corrections required?",
+   ""
+  ],
+  [
+   "Corrections required?",
+   "Request revised drawings from the architect",
+   "yes"
+  ],
+  [
+   "Request revised drawings from the architect",
+   "Prepare the construction drawings",
+   ""
+  ],
+  [
+   "Corrections required?",
+   "Issue the building permit",
+   "no"
+  ],
+  [
+   "Issue the building permit",
+   "Schedule the foundation inspection",
+   ""
+  ]
+ ],
+ "title": "Building Permit"
+}

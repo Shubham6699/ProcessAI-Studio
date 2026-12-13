@@ -1,0 +1,43 @@
+{
+ "file": null,
+ "domain": "Research",
+ "start": "Register the sample in the LIMS",
+ "activities": [
+  "Register the sample in the LIMS",
+  "Prepare the sample for analysis",
+  "Run the HPLC measurement",
+  "Release the certificate of analysis",
+  "Open an out-of-specification investigation"
+ ],
+ "decisions": [
+  "Results within specification?"
+ ],
+ "edges": [
+  [
+   "Register the sample in the LIMS",
+   "Prepare the sample for analysis",
+   ""
+  ],
+  [
+   "Prepare the sample for analysis",
+   "Run the HPLC measurement",
+   ""
+  ],
+  [
+   "Run the HPLC measurement",
+   "Results within specification?",
+   ""
+  ],
+  [
+   "Results within specification?",
+   "Release the certificate of analysis",
+   "yes"
+  ],
+  [
+   "Results within specification?",
+   "Open an out-of-specification investigation",
+   "no"
+  ]
+ ],
+ "title": "Laboratory Sample Analysis"
+}

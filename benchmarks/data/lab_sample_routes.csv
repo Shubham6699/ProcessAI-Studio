@@ -1,0 +1,7 @@
+Step,Activity,Role,Next
+1,Register the sample in the LIMS,Technician,2
+2,Prepare the sample for analysis,Technician,3
+3,Run the HPLC measurement,Technician,4
+4,Results within specification?,Analyst,5 (yes); 6 (no)
+5,Release the certificate of analysis,Analyst,end
+6,Open an out-of-specification investigation,Analyst,end

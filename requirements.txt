@@ -1,0 +1,17 @@
+# Runtime dependencies (tested versions in comments).
+streamlit>=1.50,<2          # tested 1.68.0
+langgraph>=1.0,<2           # tested 1.3.1
+langchain-core>=1.0,<2      # tested 1.9.3
+pydantic>=2.9,<3            # tested 2.13.5
+pypdfium2>=4.30             # tested 5.14.0
+python-docx>=1.1            # tested 1.2.0
+python-pptx>=1.0            # tested 1.0.2
+openpyxl>=3.1               # tested 3.1.5
+defusedxml>=0.7           # safe XML parsing for Office files (openpyxl uses it automatically); tested 0.7.1
+pillow>=10.4                # tested 13.0
+numpy>=1.26                 # tested 2.x
+rapidocr-onnxruntime>=1.3   # offline OCR for images and scans (bundles its models); tested 1.4.4
+wordninja>=2.0              # restores word spacing in OCR output; tested 2.0.0
+striprtf>=0.0.26          # RTF text; tested 0.0.35
+xlrd>=2.0                 # old Excel .xls; tested 2.0.2
+olefile>=0.47             # old Word .doc and PowerPoint .ppt containers; tested 0.47

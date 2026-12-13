@@ -1,0 +1,54 @@
+{
+ "file": null,
+ "domain": "Manufacturing",
+ "start": "Report the machine breakdown",
+ "activities": [
+  "Report the machine breakdown",
+  "Create the work order",
+  "Issue the spare parts",
+  "Order the spare parts from the supplier",
+  "Repair the machine",
+  "Test the machine and close the work order"
+ ],
+ "decisions": [
+  "Spare parts in stock?"
+ ],
+ "edges": [
+  [
+   "Report the machine breakdown",
+   "Create the work order",
+   ""
+  ],
+  [
+   "Create the work order",
+   "Spare parts in stock?",
+   ""
+  ],
+  [
+   "Spare parts in stock?",
+   "Issue the spare parts",
+   "yes"
+  ],
+  [
+   "Issue the spare parts",
+   "Repair the machine",
+   ""
+  ],
+  [
+   "Spare parts in stock?",
+   "Order the spare parts from the supplier",
+   "no"
+  ],
+  [
+   "Order the spare parts from the supplier",
+   "Repair the machine",
+   ""
+  ],
+  [
+   "Repair the machine",
+   "Test the machine and close the work order",
+   ""
+  ]
+ ],
+ "title": "Corrective Maintenance Work Order"
+}

@@ -1,0 +1,43 @@
+{
+ "file": null,
+ "domain": "IT",
+ "start": "Request access in the service desk portal",
+ "activities": [
+  "Request access in the service desk portal",
+  "Close the ticket as rejected",
+  "Review the requested permissions",
+  "Create the user role",
+  "Notify the employee that access is granted"
+ ],
+ "decisions": [
+  "Manager approves request?"
+ ],
+ "edges": [
+  [
+   "Request access in the service desk portal",
+   "Manager approves request?",
+   ""
+  ],
+  [
+   "Manager approves request?",
+   "Review the requested permissions",
+   "yes"
+  ],
+  [
+   "Manager approves request?",
+   "Close the ticket as rejected",
+   "no"
+  ],
+  [
+   "Review the requested permissions",
+   "Create the user role",
+   ""
+  ],
+  [
+   "Create the user role",
+   "Notify the employee that access is granted",
+   ""
+  ]
+ ],
+ "title": "System Access Request"
+}

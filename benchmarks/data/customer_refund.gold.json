@@ -1,0 +1,49 @@
+{
+ "file": null,
+ "domain": "Retail",
+ "start": "Request a refund in the web shop",
+ "activities": [
+  "Request a refund in the web shop",
+  "Check the order history",
+  "Offer store credit instead of a refund",
+  "Create a return label",
+  "Receive the returned item",
+  "Refund the payment to the customer"
+ ],
+ "decisions": [
+  "Delivered more than 30 days ago?"
+ ],
+ "edges": [
+  [
+   "Request a refund in the web shop",
+   "Check the order history",
+   ""
+  ],
+  [
+   "Check the order history",
+   "Delivered more than 30 days ago?",
+   ""
+  ],
+  [
+   "Delivered more than 30 days ago?",
+   "Offer store credit instead of a refund",
+   "yes"
+  ],
+  [
+   "Delivered more than 30 days ago?",
+   "Create a return label",
+   "no"
+  ],
+  [
+   "Create a return label",
+   "Receive the returned item",
+   ""
+  ],
+  [
+   "Receive the returned item",
+   "Refund the payment to the customer",
+   ""
+  ]
+ ],
+ "title": "Customer Refund"
+}

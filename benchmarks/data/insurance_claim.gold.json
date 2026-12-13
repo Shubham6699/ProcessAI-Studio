@@ -1,0 +1,55 @@
+{
+ "file": null,
+ "domain": "Insurance",
+ "start": "Report the damage through the claims portal",
+ "activities": [
+  "Report the damage through the claims portal",
+  "Check the policy coverage",
+  "Appoint an assessor",
+  "Inform the customer that the claim is declined",
+  "Inspect the vehicle",
+  "Approve the repair estimate",
+  "Pay the repair shop"
+ ],
+ "decisions": [
+  "Damage covered by policy?"
+ ],
+ "edges": [
+  [
+   "Report the damage through the claims portal",
+   "Check the policy coverage",
+   ""
+  ],
+  [
+   "Check the policy coverage",
+   "Damage covered by policy?",
+   ""
+  ],
+  [
+   "Damage covered by policy?",
+   "Appoint an assessor",
+   "yes"
+  ],
+  [
+   "Appoint an assessor",
+   "Inspect the vehicle",
+   ""
+  ],
+  [
+   "Damage covered by policy?",
+   "Inform the customer that the claim is declined",
+   "no"
+  ],
+  [
+   "Inspect the vehicle",
+   "Approve the repair estimate",
+   ""
+  ],
+  [
+   "Approve the repair estimate",
+   "Pay the repair shop",
+   ""
+  ]
+ ],
+ "title": "Car Insurance Claim"
+}

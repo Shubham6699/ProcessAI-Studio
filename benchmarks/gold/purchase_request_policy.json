@@ -1,0 +1,26 @@
+{
+  "file": "purchase_request_policy.docx",
+  "activities": [
+    "Submit purchase request",
+    "Review request for business need",
+    "Notify requester of rejection",
+    "Obtain three supplier quotes",
+    "Select preferred supplier",
+    "Create purchase order",
+    "Commit budget",
+    "Confirm receipt of goods or services"
+  ],
+  "decisions": ["Request rejected?", "Amount exceeds 10,000 EUR?"],
+  "edges": [
+    ["Submit purchase request", "Review request for business need"],
+    ["Review request for business need", "Request rejected?"],
+    ["Request rejected?", "Notify requester of rejection", "yes"],
+    ["Request rejected?", "Amount exceeds 10,000 EUR?", "no"],
+    ["Amount exceeds 10,000 EUR?", "Obtain three supplier quotes", "yes"],
+    ["Amount exceeds 10,000 EUR?", "Select preferred supplier", "no"],
+    ["Obtain three supplier quotes", "Create purchase order"],
+    ["Select preferred supplier", "Create purchase order"],
+    ["Create purchase order", "Commit budget"],
+    ["Commit budget", "Confirm receipt of goods or services"]
+  ]
+}

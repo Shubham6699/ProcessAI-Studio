@@ -1,0 +1,13 @@
+{
+  "file": "order_fulfilment_routes.csv",
+  "activities": ["Receive customer order", "Pick and pack items", "Ship order and send tracking number", "Place backorder with supplier", "Inform customer about delay"],
+  "decisions": ["Item in stock?"],
+  "edges": [
+    ["Receive customer order", "Item in stock?"],
+    ["Item in stock?", "Pick and pack items", "yes"],
+    ["Item in stock?", "Place backorder with supplier", "no"],
+    ["Pick and pack items", "Ship order and send tracking number"],
+    ["Place backorder with supplier", "Inform customer about delay"],
+    ["Inform customer about delay", "Pick and pack items"]
+  ]
+}

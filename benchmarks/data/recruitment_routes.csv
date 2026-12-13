@@ -1,0 +1,8 @@
+Step,Activity,Role,Next
+1,Approve the job requisition,Hiring Manager,2
+2,Publish the job advertisement,Recruiter,3
+3,Screen the applications,Recruiter,4
+4,Interview the shortlisted candidates,Hiring Manager,5
+5,Suitable candidate found?,Hiring Manager,6 (yes); 7 (no)
+6,Send the job offer,Hiring Manager,end
+7,Repost the job advertisement,Hiring Manager,3
