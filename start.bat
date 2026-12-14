@@ -24,8 +24,9 @@ rem Already running? Just open the browser again.
 netstat -ano | findstr /r /c:"127.0.0.1:%PORT% .*LISTENING" >nul
 if not errorlevel 1 goto already_running
 
-rem Graphviz may not be on PATH right after installing it.
+rem Graphviz may not be on PATH right after installing it. The app's own copy (tools\graphviz) comes first.
 if exist "%ProgramFiles%\Graphviz\bin\dot.exe" set "PATH=%ProgramFiles%\Graphviz\bin;%PATH%"
+if exist "%APP%tools\graphviz\bin\dot.exe" set "PATH=%APP%tools\graphviz\bin;%PATH%"
 
 echo  Starting ProcessAI Studio ... your browser opens in a few seconds.
 echo  Address: http://localhost:%PORT%

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # The public repository (the only place it is defined).
 GITHUB_REPO = "Shubham6699/ProcessAI-Studio"

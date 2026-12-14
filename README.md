@@ -52,11 +52,12 @@ Upload up to **20 files at once, 25 MB each (200 MB in total)**. Several files a
 What to expect the first time:
 
 - **"Windows protected your PC" (SmartScreen).** Click **More info → Run anyway**. This appears because the project is free and its scripts are not signed with a paid certificate. You can read every line of `install.bat` before running it.
-- **"Do you want to allow this app to make changes?"** Click **Yes**. This appears only if Python 3.12 or Graphviz (which draws the flowcharts) are missing and get installed with Windows' own installer, *winget*.
+- **Python 3.12 and Graphviz** (which draws the flowcharts) are set up automatically if they are missing. Graphviz is downloaded into the app's own folder (`tools\graphviz`), so it needs no admin rights. Python is installed with Windows' own installer, *winget*, or straight from python.org if winget is missing or fails. If Windows asks **"Do you want to allow this app to make changes?"**, click **Yes**.
+- **If something goes wrong**, the window says what happened in plain words. Running `install.bat` again is always safe. If Graphviz cannot be downloaded (for example on a strict company network), the install still finishes and the app works; only the PDF/SVG/PNG flowchart downloads stay off until you run `install.bat` again.
 - **The first install takes about 5–10 minutes** (it downloads the app's libraries). Later starts take seconds. Running `install.bat` again is safe: finished steps are skipped.
 - The app runs only on your computer (`http://localhost:8501`). A small minimized window says *"Keep this window open while using ProcessAI Studio. Close it to stop the app."*
 
-**Uninstall:** double-click `uninstall.bat` (removes the app's private Python environment and the desktop shortcut), then delete the folder. Python and Graphviz stay installed because other programs may use them.
+**Uninstall:** double-click `uninstall.bat` (removes the app's private Python environment and the desktop shortcut), then delete the folder (this also removes the private Graphviz copy). Python and a system-wide Graphviz stay installed because other programs may use them.
 
 ### macOS and Linux
 
