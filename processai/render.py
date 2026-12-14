@@ -139,6 +139,9 @@ def to_dot(g: ProcessGraph, rankdir: str = "TB", show_banner: bool = True, flow:
     return "\n".join(lines)
 
 
+# install.bat puts a private copy of Graphviz in <app>/tools/graphviz when it is not installed system-wide.
+_APP_DOT = Path(__file__).resolve().parents[1] / "tools" / "graphviz" / "bin" / "dot.exe"
+
 _WINDOWS_DOT = [
     r"C:\Program Files\Graphviz\bin\dot.exe",
     r"C:\Program Files (x86)\Graphviz\bin\dot.exe",
@@ -146,10 +149,12 @@ _WINDOWS_DOT = [
 
 
 def find_dot() -> str | None:
-    """Locate the Graphviz `dot` executable (PATH, GRAPHVIZ_DOT env var, or default Windows install dirs)."""
+    """Locate the Graphviz `dot` executable (GRAPHVIZ_DOT env var, the app's own copy, PATH, default Windows dirs)."""
     env = os.environ.get("GRAPHVIZ_DOT")
     if env and Path(env).is_file():
         return env
+    if _APP_DOT.is_file():
+        return str(_APP_DOT)
     exe = shutil.which("dot")
     if exe:
         return exe

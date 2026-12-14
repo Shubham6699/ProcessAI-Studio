@@ -10,41 +10,67 @@ echo  ============================================================
 echo   ProcessAI Studio installer
 echo  ============================================================
 echo   This sets everything up in this folder. The first install
-echo   takes about 5-10 minutes. Windows may ask "Allow changes?"
-echo   while Python or Graphviz are installed: click Yes.
+echo   takes about 5-10 minutes and needs an internet connection.
+echo   If Windows asks "Allow changes?", click Yes.
 echo  ============================================================
 echo.
 
-rem ---- 1. winget ---------------------------------------------------------------
+rem ---- 1. winget (optional) ---------------------------------------------------------
+rem winget is only a helper: without it, or when it fails, Python and Graphviz are downloaded directly.
 echo [1/6] Checking winget (the Windows package installer) ...
+set "HAVE_WINGET="
 where winget >nul 2>nul
-if errorlevel 1 goto no_winget
-echo        OK
+if not errorlevel 1 set "HAVE_WINGET=1"
+if defined HAVE_WINGET echo        OK
+if not defined HAVE_WINGET echo        Not available. That is fine: Python and Graphviz will be downloaded directly.
 
 rem ---- 2. Python 3.12 ----------------------------------------------------------
 echo [2/6] Checking Python 3.12 ...
 call :find_python
 if defined PY goto have_python
-echo        Not found. Installing Python 3.12 (Windows may ask "Allow changes?") ...
+if not defined HAVE_WINGET goto python_direct
+echo        Not found. Installing Python 3.12 with winget ...
 winget install -e --id Python.Python.3.12 --scope user --silent --accept-package-agreements --accept-source-agreements
 call :find_python
 if defined PY goto have_python
 winget install -e --id Python.Python.3.12 --silent --accept-package-agreements --accept-source-agreements
+call :find_python
+if defined PY goto have_python
+echo        winget did not work. Trying a direct download from python.org instead ...
+:python_direct
+echo        Downloading Python 3.12 from python.org (just for you, no admin needed) ...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%APP%scripts\windows\get_python.ps1"
 call :find_python
 if not defined PY goto python_failed
 :have_python
 echo        OK
 
 rem ---- 3. Graphviz -------------------------------------------------------------
+rem First choice: a private copy inside this folder (no admin rights, no installer that can crash).
+rem Second choice: winget. If both fail the app still works; only PDF/SVG/PNG flowchart export is missing.
 echo [3/6] Checking Graphviz (draws the flowcharts) ...
+set "NO_GRAPHVIZ="
 call :find_dot
 if defined DOT goto have_dot
-echo        Not found. Installing Graphviz (Windows may ask "Allow changes?") ...
+echo        Not found. Downloading Graphviz into this folder (no admin needed) ...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%APP%scripts\windows\get_graphviz.ps1" -AppDir "%APP%."
+call :find_dot
+if defined DOT goto have_dot
+if not defined HAVE_WINGET goto no_graphviz
+echo        Trying winget instead (Windows may ask "Allow changes?") ...
 winget install -e --id Graphviz.Graphviz --silent --accept-package-agreements --accept-source-agreements
 call :find_dot
-if not defined DOT goto graphviz_failed
+if defined DOT goto have_dot
+:no_graphviz
+set "NO_GRAPHVIZ=1"
+set "PROCESSAI_ALLOW_NO_GRAPHVIZ=1"
+echo        WARNING: Graphviz could not be set up. The installation continues:
+echo        the app works, but PDF/SVG/PNG flowchart downloads stay off until
+echo        you double-click install.bat again with a working internet connection.
+goto graphviz_done
 :have_dot
 echo        OK
+:graphviz_done
 
 rem ---- 4. App libraries in .venv ---------------------------------------------------
 echo [4/6] Checking the app's private Python environment (.venv) ...
@@ -67,9 +93,15 @@ if errorlevel 1 goto venv_failed
 :pip_install
 echo        Installing app libraries. This is the slow part (5-10 minutes the first time) ...
 "%VENV_PY%" -m pip install --disable-pip-version-check -q --upgrade pip
-if errorlevel 1 goto pip_failed
+rem (a failed pip update is harmless: the next line works with the bundled pip too)
 "%VENV_PY%" -m pip install --disable-pip-version-check -r "%APP%requirements.txt"
+if errorlevel 1 goto pip_retry
+goto pip_done
+:pip_retry
+echo        A download was interrupted. Trying once more ...
+"%VENV_PY%" -m pip install --disable-pip-version-check --retries 10 --timeout 60 -r "%APP%requirements.txt"
 if errorlevel 1 goto pip_failed
+:pip_done
 echo        OK
 
 rem ---- 5. Desktop shortcut --------------------------------------------------------
@@ -87,6 +119,8 @@ echo.
 echo  ============================================================
 echo   Done! Double-click "ProcessAI Studio" on your desktop.
 echo   (Or double-click start.bat in this folder.)
+if defined NO_GRAPHVIZ echo   Note: PDF/SVG/PNG flowchart downloads are off (Graphviz is missing).
+if defined NO_GRAPHVIZ echo   Run install.bat again later to add Graphviz; nothing else is redone.
 echo  ============================================================
 echo.
 pause
@@ -111,6 +145,8 @@ exit /b 0
 
 :find_dot
 set "DOT="
+if exist "%APP%tools\graphviz\bin\dot.exe" set "DOT=%APP%tools\graphviz\bin\dot.exe"
+if defined DOT exit /b 0
 for /f "delims=" %%i in ('where dot 2^>nul') do if not defined DOT set "DOT=%%i"
 if defined DOT exit /b 0
 if exist "%ProgramFiles%\Graphviz\bin\dot.exe" set "DOT=%ProgramFiles%\Graphviz\bin\dot.exe"
@@ -119,14 +155,8 @@ if exist "%ProgramFiles(x86)%\Graphviz\bin\dot.exe" set "DOT=%ProgramFiles(x86)%
 exit /b 0
 
 rem ---- errors ----------------------------------------------------------------------
-:no_winget
-set "MSG=winget (App Installer) is missing. Install 'App Installer' from the Microsoft Store (https://aka.ms/getwinget), then double-click install.bat again."
-goto fail
 :python_failed
-set "MSG=Python 3.12 could not be installed. Check your internet connection and double-click install.bat again. If it keeps failing, install Python 3.12 from python.org."
-goto fail
-:graphviz_failed
-set "MSG=Graphviz could not be installed. Check your internet connection and double-click install.bat again. If it keeps failing, install Graphviz from graphviz.org."
+set "MSG=Python 3.12 could not be installed (winget and the direct download both failed). Check your internet connection and double-click install.bat again. If it keeps failing, install Python 3.12 from python.org, then run install.bat again."
 goto fail
 :venv_failed
 set "MSG=Could not create the .venv folder. Make sure this folder is not read-only (for example, unzip it into Documents) and try again."

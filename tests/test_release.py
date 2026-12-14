@@ -10,8 +10,8 @@ import processai
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_version_is_1_0_0():
-    assert processai.__version__ == "1.0.0"
+def test_version_is_1_0_1():
+    assert processai.__version__ == "1.0.1"
 
 
 def test_github_repo_placeholder_defined_once():
@@ -96,9 +96,9 @@ def test_zip_contents(tmp_path):
     out = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_release.py"), "--out", str(tmp_path)],
                          capture_output=True, text=True, cwd=ROOT, timeout=120)
     assert out.returncode == 0, out.stderr
-    z = zipfile.ZipFile(tmp_path / "ProcessAI-Studio-v1.0.0.zip")
+    z = zipfile.ZipFile(tmp_path / f"ProcessAI-Studio-v{processai.__version__}.zip")
     names = z.namelist()
-    top = "ProcessAI-Studio-v1.0.0/"
+    top = f"ProcessAI-Studio-v{processai.__version__}/"
     assert all(n.startswith(top) for n in names)
     for must in ("install.bat", "start.bat", "uninstall.bat", "install.sh", "app.py", "requirements.txt",
                  "samples/equipment_return_sop.pdf", "assets/processai.ico", "README.md", "LICENSE"):

@@ -1,5 +1,6 @@
 """Quick post-install check: libraries import and Graphviz can draw. Used by install.bat and install.sh."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -19,7 +20,10 @@ def main() -> int:
     from processai.render import find_dot, render
 
     if not find_dot():
-        problems.append("Graphviz (dot) was not found.")
+        if os.environ.get("PROCESSAI_ALLOW_NO_GRAPHVIZ") == "1":  # install.bat already warned; the app still works
+            print("  Note: Graphviz is missing, so PDF/SVG/PNG flowchart downloads are off.")
+        else:
+            problems.append("Graphviz (dot) was not found.")
     else:
         try:
             svg = render('digraph { "Start" -> "Done" }', "svg")

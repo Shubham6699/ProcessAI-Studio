@@ -7,6 +7,7 @@ echo.
 echo  This removes ProcessAI Studio's private Python environment (.venv)
 echo  and the "ProcessAI Studio" desktop shortcut.
 echo  Python and Graphviz stay installed, because other programs may use them.
+echo  (A private Graphviz copy in this folder's "tools" goes when you delete the folder.)
 echo.
 choice /c YN /m "  Uninstall now"
 if errorlevel 2 goto cancelled

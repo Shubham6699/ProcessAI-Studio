@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.1 (2026-12)
+
+Windows install fix: `install.bat` no longer stops when Windows' installer (winget) fails.
+
+- **Graphviz** is now downloaded as the official Windows ZIP into the app folder (`tools\graphviz`): no admin rights,
+  no "Allow changes?" prompt, no setup program that can crash (fixes `0x8007029c : An assertion failure has occurred`).
+  The download's SHA-256 fingerprint is checked. winget is tried only if that download fails, and if both fail the
+  install still finishes with a clear note (only PDF/SVG/PNG flowchart downloads stay off).
+- **Python 3.12**: if winget is missing or fails, it is downloaded from python.org (fingerprint checked) and installed
+  for the current user only, without admin rights.
+- **winget is optional**: a PC without it no longer stops the install.
+- Downloading the app libraries is retried once if the connection drops.
+- The app and `start.bat` find the private Graphviz copy automatically.
+
 ## 1.0.0 (2026-12)
 
 First public release. Installed and run on your own computer: fully offline, no online service.

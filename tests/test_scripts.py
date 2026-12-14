@@ -157,3 +157,68 @@ def test_start_relaunch_quotes_own_path():
     text = read("start.bat")
     assert '""%~f0""' not in text
     assert re.search(r'start "ProcessAI Studio" /min "%~f0"', text)
+
+
+# ---- v1.0.1: the install never stops because winget fails ----------------------------------------------------
+
+def test_winget_is_optional():
+    text = read("install.bat")
+    assert "no_winget" not in text and "graphviz_failed" not in text
+    assert "HAVE_WINGET" in text
+
+
+def test_graphviz_private_copy_comes_first_and_failure_is_not_fatal():
+    text = read("install.bat")
+    step = text[text.index("[3/6]"):text.index("[4/6]")]
+    assert step.index("get_graphviz.ps1") < step.index("winget install")  # no admin, no installer that can crash
+    assert "goto fail" not in step and "_failed" not in step
+    assert 'set "PROCESSAI_ALLOW_NO_GRAPHVIZ=1"' in step
+    fd = text[text.index("\n:find_dot"):]
+    assert fd.index("tools\\graphviz\\bin\\dot.exe") < fd.index("where dot")
+
+
+def test_python_has_direct_download_fallback():
+    text = read("install.bat")
+    step = text[text.index("[2/6]"):text.index("[3/6]")]
+    assert step.index("winget install") < step.index("get_python.ps1")
+    assert "if not defined HAVE_WINGET goto python_direct" in step
+
+
+@pytest.mark.parametrize("name,host", [("get_graphviz.ps1", "https://gitlab.com/"),
+                                       ("get_python.ps1", "https://www.python.org/ftp/python/3.12.10/")])
+def test_download_scripts_check_fingerprint(name, host):
+    raw = (ROOT / "scripts" / "windows" / name).read_bytes()
+    text = raw.decode("ascii")
+    assert b"\r\n" in raw and raw.count(b"\n") == raw.count(b"\r\n")
+    assert host in text and "Get-FileHash" in text and "Tls12" in text
+    assert re.search(r"\$Sha256 = '[0-9A-F]{64}'", text)
+    assert "$args" not in text  # automatic variable in PowerShell
+
+
+def test_python_installs_for_current_user_without_admin():
+    text = (ROOT / "scripts" / "windows" / "get_python.ps1").read_text(encoding="ascii")
+    assert "/quiet InstallAllUsers=0" in text
+
+
+def test_start_bat_adds_private_graphviz_to_path():
+    assert 'if exist "%APP%tools\\graphviz\\bin\\dot.exe" set "PATH=%APP%tools\\graphviz\\bin;%PATH%"' in read("start.bat")
+
+
+def test_find_dot_uses_private_copy(tmp_path, monkeypatch):
+    from processai import render
+    fake = tmp_path / "dot.exe"
+    fake.write_bytes(b"")
+    monkeypatch.delenv("GRAPHVIZ_DOT", raising=False)
+    monkeypatch.setattr(render, "_APP_DOT", fake)
+    assert render.find_dot() == str(fake)
+
+
+def test_selfcheck_tolerates_missing_graphviz_only_when_allowed(tmp_path):
+    env = {**os.environ, "PATH": str(tmp_path), "GRAPHVIZ_DOT": ""}
+    script = ("import sys, runpy; sys.argv=['selfcheck']; from processai import render; "
+              "render.find_dot = lambda: None; runpy.run_path(r'%s', run_name='__main__')" % (ROOT / "scripts" / "selfcheck.py"))
+    strict = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, cwd=ROOT, env=env, timeout=120)
+    assert strict.returncode == 1 and "Graphviz (dot) was not found" in strict.stdout
+    env["PROCESSAI_ALLOW_NO_GRAPHVIZ"] = "1"
+    loose = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, cwd=ROOT, env=env, timeout=120)
+    assert loose.returncode == 0 and "flowchart downloads are off" in loose.stdout
