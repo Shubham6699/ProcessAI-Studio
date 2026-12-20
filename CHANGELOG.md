@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0 (2026-12)
+
+**Use ProcessAI Studio from Claude Desktop (MCP server).** An optional add-on: the app and its install are unchanged.
+
+- New `mcp_server.py`: a local [MCP](https://modelcontextprotocol.io) server with five tools that reuse the app's
+  offline engine:
+  - `make_flowchart`: steps with their source quotes, arrows and conditions, flow check, open questions, a Mermaid
+    diagram and a picture of the BPMN flowchart.
+  - `export_bpmn`: saves BPMN 2.0, PNG, SVG, PDF, JSON and the evidence report to a folder.
+  - `flow_check`: the YES / NO / NEEDS VISUAL CHECK verdict with the reason for each check.
+  - `explain_step`: the file, place and exact quote behind one step, and whether code confirmed the quote.
+  - `list_samples`: the sample files, to try it.
+- Runs on your computer over stdin/stdout: no network port, no account; files are read only when Claude asks.
+  Same limits as the app (20 files, 25 MB each). `python mcp_server.py --check` tests it without Claude Desktop.
+- `requirements-mcp.txt` (the official MCP Python SDK, `mcp` v2) is installed separately, only if you want the
+  add-on. CI installs it and runs the new tests.
+- Setup guide for Windows, macOS and Linux: [MCP.md](MCP.md), linked from the README.
+
 ## 1.0.0 (2026-12)
 
 First public release. Installed and run on your own computer: fully offline, no online service.

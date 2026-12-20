@@ -10,8 +10,8 @@ import processai
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_version_is_1_0_0():
-    assert processai.__version__ == "1.0.0"
+def test_version_is_1_1_0():
+    assert processai.__version__ == "1.1.0"
 
 
 def test_github_repo_placeholder_defined_once():
@@ -96,12 +96,13 @@ def test_zip_contents(tmp_path):
     out = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_release.py"), "--out", str(tmp_path)],
                          capture_output=True, text=True, cwd=ROOT, timeout=120)
     assert out.returncode == 0, out.stderr
-    z = zipfile.ZipFile(tmp_path / "ProcessAI-Studio-v1.0.0.zip")
+    top = f"ProcessAI-Studio-v{processai.__version__}/"
+    z = zipfile.ZipFile(tmp_path / f"{top[:-1]}.zip")
     names = z.namelist()
-    top = "ProcessAI-Studio-v1.0.0/"
     assert all(n.startswith(top) for n in names)
     for must in ("install.bat", "start.bat", "uninstall.bat", "install.sh", "app.py", "requirements.txt",
-                 "samples/equipment_return_sop.pdf", "assets/processai.ico", "README.md", "LICENSE"):
+                 "samples/equipment_return_sop.pdf", "assets/processai.ico", "README.md", "LICENSE",
+                 "mcp_server.py", "requirements-mcp.txt", "MCP.md"):
         assert top + must in names, must
     for n in names:
         assert not any(bad in n for bad in (".venv/", ".git/", "__pycache__", ".superpowers", "docs/superpowers",

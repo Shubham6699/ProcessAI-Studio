@@ -93,6 +93,14 @@ All samples in [`samples/`](samples) are made up; no real company data. In the a
 - Uploaded files are processed in memory, never saved or logged, and cleared automatically after 30 minutes. The **Clear** button next to *Generate flowchart* removes your files and results immediately.
 - Files are checked before reading: size and page limits, "zip bomb" and huge-image protection, and safe XML parsing.
 
+## Use with Claude Desktop (MCP)
+
+ProcessAI Studio also works as a local **MCP server**, so you can make flowcharts straight from a chat in [Claude Desktop](https://claude.ai/download): *"Make a flowchart from C:\Users\me\Documents\returns_sop.pdf and save it as BPMN."* It uses the same offline engine, runs on your computer, and is an optional add-on: the app does not need it.
+
+Tools: `make_flowchart`, `export_bpmn`, `flow_check` (YES / NO / NEEDS VISUAL CHECK), `explain_step` (the source quote behind a step) and `list_samples`.
+
+Setup in short: run `.venv\Scripts\python -m pip install -r requirements-mcp.txt`, add the server to Claude Desktop's config, and restart Claude Desktop. **Step-by-step guide: [MCP.md](MCP.md).**
+
 ## How it works
 
 ```mermaid
@@ -171,7 +179,8 @@ The Local AI code that is switched off in v1.0 is still tested, against a fake l
 
 ## Roadmap
 
-- **v1.0 (this release):** Offline rules engine, fully offline, any document type listed above.
+- **v1.0:** Offline rules engine, fully offline, any document type listed above.
+- **v1.1 (this release):** Use it from Claude Desktop through a local MCP server ([MCP.md](MCP.md)).
 - **v2.0 (planned):** optional **Local AI** with [Ollama](https://ollama.com), a free AI model on your own computer, to understand free-flowing text, plus **chat with your documents** with answers that quote your files. The code is already in this repository and tested, but switched off, because on normal laptops a local model still takes many minutes per document.
 
 ## License

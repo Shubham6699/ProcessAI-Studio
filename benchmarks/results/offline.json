@@ -13,7 +13,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.55
+   "seconds": 0.51
   },
   {
    "file": "loan_application_routes.csv",
@@ -39,7 +39,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NEEDS VISUAL CHECK",
-   "seconds": 1.68
+   "seconds": 1.72
   },
   {
    "file": "patient_admission_sop.pdf",
@@ -52,7 +52,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.37
+   "seconds": 0.36
   },
   {
    "file": "patient_admission_prose.txt",
@@ -78,7 +78,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NEEDS VISUAL CHECK",
-   "seconds": 1.71
+   "seconds": 1.73
   },
   {
    "file": "software_release_sop.txt",
@@ -91,7 +91,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.48
+   "seconds": 0.42
   },
   {
    "file": "software_release_routes.csv",
@@ -104,7 +104,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "NO",
-   "seconds": 0.43
+   "seconds": 0.44
   },
   {
    "file": "software_release_prose.txt",
@@ -117,7 +117,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "NO",
-   "seconds": 0.23
+   "seconds": 0.22
   },
   {
    "file": "insurance_claim_sop.docx",
@@ -130,7 +130,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.45
+   "seconds": 0.46
   },
   {
    "file": "insurance_claim_flow.png",
@@ -143,7 +143,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NO",
-   "seconds": 1.52
+   "seconds": 1.49
   },
   {
    "file": "insurance_claim_prose.txt",
@@ -156,7 +156,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "NO",
-   "seconds": 0.22
+   "seconds": 0.21
   },
   {
    "file": "it_access_request_sop.pdf",
@@ -169,7 +169,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.51
+   "seconds": 0.49
   },
   {
    "file": "it_access_request_routes.csv",
@@ -182,7 +182,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.44
+   "seconds": 0.41
   },
   {
    "file": "building_permit_sop.txt",
@@ -208,7 +208,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NEEDS VISUAL CHECK",
-   "seconds": 1.56
+   "seconds": 1.55
   },
   {
    "file": "building_permit_prose.txt",
@@ -234,7 +234,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.32
+   "seconds": 0.33
   },
   {
    "file": "lab_sample_routes.csv",
@@ -247,7 +247,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.33
+   "seconds": 0.3
   },
   {
    "file": "customer_refund_sop.pdf",
@@ -260,7 +260,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.43
+   "seconds": 0.42
   },
   {
    "file": "customer_refund_flow.png",
@@ -273,7 +273,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NO",
-   "seconds": 1.36
+   "seconds": 1.31
   },
   {
    "file": "customer_refund_prose.txt",
@@ -312,7 +312,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.36
+   "seconds": 0.32
   },
   {
    "file": "recruitment_prose.txt",
@@ -338,7 +338,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.43
+   "seconds": 0.42
   },
   {
    "file": "maintenance_order_flow.png",
@@ -351,7 +351,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NEEDS VISUAL CHECK",
-   "seconds": 1.29
+   "seconds": 1.26
   },
   {
    "file": "employee_onboarding.txt",
@@ -364,7 +364,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.32
+   "seconds": 0.33
   },
   {
    "file": "equipment_return_sop.pdf",
@@ -377,7 +377,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.6
+   "seconds": 0.62
   },
   {
    "file": "incident_triage_flowchart.png",
@@ -390,7 +390,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 0.0,
    "flow_check": "NEEDS VISUAL CHECK",
-   "seconds": 0.73
+   "seconds": 0.7
   },
   {
    "file": "inspection_cell_blueprint.pdf",
@@ -403,7 +403,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.57
+   "seconds": 0.6
   },
   {
    "file": "order_fulfilment_routes.csv",
@@ -429,7 +429,7 @@
    "evidence_coverage": 1.0,
    "evidence_precision": 1.0,
    "flow_check": "YES",
-   "seconds": 0.52
+   "seconds": 0.54
   }
  ]
 }
