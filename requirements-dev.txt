@@ -1,4 +1,5 @@
 -r requirements.txt
+-r requirements-mcp.txt   # MCP server add-on, so CI runs its tests
 pytest>=8
 ruff>=0.6
 reportlab>=4.2   # only for scripts/make_samples.py
