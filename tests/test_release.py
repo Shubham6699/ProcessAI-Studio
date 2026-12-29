@@ -10,8 +10,8 @@ import processai
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_version_is_1_1_0():
-    assert processai.__version__ == "1.1.0"
+def test_version_is_1_1_1():
+    assert processai.__version__ == "1.1.1"
 
 
 def test_github_repo_placeholder_defined_once():
@@ -30,7 +30,9 @@ def test_no_secret_templates():
 
 def test_gitignore_covers():
     lines = (ROOT / ".gitignore").read_text(encoding="utf-8").split()
-    for entry in (".venv/", "*.key", ".env", ".streamlit/secrets.toml", "out/", "__pycache__/", "dist/", ".superpowers/"):
+    for entry in (".venv/", "*.key", ".env", ".streamlit/secrets.toml", "out/", "__pycache__/", "dist/", ".superpowers/",
+                  "*.pem", "*.p12", "*.pfx", "credentials.json", "secrets.json", "claude_desktop_config.json", ".mcp.json",
+                  "*.log", "logs/", "private/"):
         assert entry in lines, entry
 
 

@@ -3,13 +3,20 @@
 Run by Claude Desktop, not by hand. Setup: README section "Use with Claude Desktop".
 Quick check from a terminal:  python mcp_server.py --check
 
-Everything stays on your computer: the server talks to Claude Desktop over stdin/stdout, reads only the files Claude
-asks for, and uses the offline rules engine (the same one as the app).
+The server talks to Claude Desktop over stdin/stdout and uses the offline rules engine (the same one as the app). The
+tool results, with quotes from your files, go to Claude as part of the chat.
+
+It reads documents only from the allowed input folders and saves only into the allowed output folder. Change them with
+two settings in the Claude Desktop config (see MCP.md):
+  PROCESSAI_INPUT_DIRS   folders to read from, separated by ; on Windows and : elsewhere
+                         (default: Documents, Desktop and Downloads; the samples always work)
+  PROCESSAI_OUTPUT_DIR   folder to save into (default: Documents/ProcessAI Studio)
 """
 
 from __future__ import annotations
 
 import contextlib
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,13 +30,13 @@ from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
 
 import processai  # noqa: E402
 from processai.heuristic import HeuristicProvider  # noqa: E402
+from processai.ingest import CAD_EXT, CAD_MSG, SUPPORTED_EXT  # noqa: E402
 from processai.pipeline import Pipeline  # noqa: E402
 
 # Same limits as the app.
 MAX_FILES = 20
 MAX_FILE_BYTES = 25 * 1024 * 1024
 MAX_TOTAL_BYTES = 200 * 1024 * 1024
-DEFAULT_OUT = Path.home() / "Documents" / "ProcessAI Studio"
 
 # File name suffix for each export the pipeline makes.
 EXPORT_NAMES = {
@@ -49,11 +56,71 @@ server = MCPServer(
     version=processai.__version__,
     instructions=(
         "Turns process documents (SOPs, policies, checklists, spreadsheets, slides, scans, diagrams) into an "
-        "evidence-backed flowchart and BPMN 2.0, fully offline. Pass absolute file paths on the user's computer. "
+        "evidence-backed flowchart and BPMN 2.0, fully offline. Pass absolute file paths on the user's computer; only "
+        "files in the allowed folders can be read. "
         "Use make_flowchart to show the process, flow_check for the trust verdict, explain_step for the source of a step, "
-        "export_bpmn to save files, list_samples to try it."
+        "export_bpmn to save files, list_samples to try it. Set overwrite in export_bpmn only after the user said yes."
     ),
 )
+
+
+def _windows_folders() -> dict[str, Path]:
+    """Where Windows really keeps Documents, Desktop and Downloads (OneDrive or another drive may hold them)."""
+    try:
+        import winreg
+    except ImportError:  # not Windows
+        return {}
+    names = {"Documents": "Personal", "Desktop": "Desktop", "Downloads": "{374DE290-123F-4565-9164-39C4925E467B}"}
+    found = {}
+    with contextlib.suppress(OSError), winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as key:
+        for folder, value in names.items():
+            with contextlib.suppress(OSError):
+                found[folder] = Path(os.path.expandvars(winreg.QueryValueEx(key, value)[0]))
+    return found
+
+
+def _user_folder(name: str) -> Path:
+    return _windows_folders().get(name) or Path.home() / name
+
+
+def _setting(var: str, value: str) -> Path:
+    p = Path(value.strip()).expanduser()
+    if not p.is_absolute():
+        raise ToolError(f"The setting {var} needs a full path, not {value!r}. Fix it in the Claude Desktop config.")
+    return p
+
+
+def _input_dirs() -> list[Path]:
+    """Folders the tools may read from."""
+    dirs = [_setting("PROCESSAI_INPUT_DIRS", d)
+            for d in os.environ.get("PROCESSAI_INPUT_DIRS", "").split(os.pathsep) if d.strip()]
+    return (dirs or [_user_folder(n) for n in ("Documents", "Desktop", "Downloads")]) + [processai.SAMPLES_DIR]
+
+
+def _output_dir() -> Path:
+    """The one folder export_bpmn may save into."""
+    value = os.environ.get("PROCESSAI_OUTPUT_DIR", "")
+    return _setting("PROCESSAI_OUTPUT_DIR", value) if value.strip() else _user_folder("Documents") / "ProcessAI Studio"
+
+
+def _resolve_inside(path: Path, folders: list[Path]) -> Path | None:
+    """The real location of path if it is inside one of the folders, otherwise None."""
+    # Compare the text first: on Windows, only looking at \\server\share already contacts that server.
+    plain = Path(os.path.normpath(path))
+    if not any(plain.is_relative_to(os.path.normpath(f)) for f in folders):
+        return None
+    real = path.resolve()  # follows links, so a link cannot lead out of the folder
+    return real if any(real.is_relative_to(f.resolve()) for f in folders) else None
+
+
+def _output_path(path: Path) -> Path:
+    root = _output_dir()
+    real = _resolve_inside(path, [root])
+    if real is None:
+        raise ToolError(f"Not saved: {path} is outside the allowed output folder {root}. Leave out_dir empty or give a "
+                        "folder name inside it. The user can change the folder with PROCESSAI_OUTPUT_DIR (see MCP.md).")
+    return real
 
 
 def _read_files(file_paths: list[str]) -> list[tuple[str, bytes]]:
@@ -62,13 +129,23 @@ def _read_files(file_paths: list[str]) -> list[tuple[str, bytes]]:
         raise ToolError("Give at least one file path.")
     if len(file_paths) > MAX_FILES:
         raise ToolError(f"At most {MAX_FILES} files at once.")
+    allowed = _input_dirs()
     files, total = [], 0
     for raw in file_paths:
         p = Path(raw).expanduser()
         if not p.is_absolute():
             raise ToolError(f"Use a full path, for example C:\\Users\\you\\Documents\\{p.name}: {raw}")
+        given, p = p, _resolve_inside(p, allowed)
+        if p is None:
+            raise ToolError(f"Not read: {given} is outside the allowed input folders: {', '.join(map(str, allowed))}. "
+                            "Move the file into one of them, or the user can allow more folders with "
+                            "PROCESSAI_INPUT_DIRS (see MCP.md).")
+        if p.suffix.lower() in CAD_EXT:
+            raise ToolError(CAD_MSG.format(name=p.name))
+        if p.suffix.lower() not in SUPPORTED_EXT:
+            raise ToolError(f"Not read: {p.name} has an unsupported file type. Supported: {', '.join(sorted(SUPPORTED_EXT))}")
         if not p.is_file():
-            raise ToolError(f"File not found: {p}")
+            raise ToolError(f"File not found: {given}")
         size = p.stat().st_size
         if size > MAX_FILE_BYTES:
             raise ToolError(f"{p.name} is larger than 25 MB.")
@@ -172,16 +249,21 @@ def make_flowchart(file_paths: list[str], task: str = "", mode: str = "reconstru
 
 
 @server.tool()
-def export_bpmn(file_paths: list[str], out_dir: str = "", task: str = "", mode: str = "reconstruct") -> str:
+def export_bpmn(file_paths: list[str], out_dir: str = "", task: str = "", mode: str = "reconstruct",
+                overwrite: bool = False) -> str:
     """Make the flowchart and save it as files: BPMN 2.0 (.bpmn, opens in Camunda, Signavio, bpmn.io ...),
     PNG, SVG, PDF, JSON and an evidence report (Markdown).
 
     Args:
         file_paths: Full paths of 1 to 20 files.
-        out_dir: Folder to save into. Default: Documents/ProcessAI Studio/<process name>.
+        out_dir: Folder name inside the allowed output folder (by default Documents/ProcessAI Studio), or a full path
+            inside it. Default: a folder named after the process.
         task: Optional hint, for example "the purchase approval process".
         mode: "reconstruct" (default) or "propose".
+        overwrite: Replace files that already exist. Set it to true only after the user confirmed it.
     """
+    root = _output_dir()
+    target = _output_path(root / Path(out_dir).expanduser()) if out_dir.strip() else None
     pipe, res = _run(file_paths, task, mode)
     try:
         if not res.exports:
@@ -189,14 +271,19 @@ def export_bpmn(file_paths: list[str], out_dir: str = "", task: str = "", mode: 
             return f"No files were saved: {errs}"
         g = res.graph
         name = _slug(g.title if g and g.title else Path(file_paths[0]).stem)
-        folder = Path(out_dir).expanduser() if out_dir else DEFAULT_OUT / name
+        folder = target or _output_path(root / name)
+        # Check every file before saving the first one, so a refusal leaves nothing half-saved.
+        todo = {_output_path(folder / f"{name}.{EXPORT_NAMES[key]}"): data
+                for key, data in res.exports.items() if key in EXPORT_NAMES and data}
+        existing = [p.name for p in todo if p.exists()]
+        if existing and not overwrite:
+            raise ToolError(f"Nothing was saved: these files already exist in {folder}: {', '.join(existing)}. "
+                            "Ask the user whether to replace them (then use overwrite=true) or choose another out_dir.")
         folder.mkdir(parents=True, exist_ok=True)
         saved = []
-        for key, data in res.exports.items():
-            if key not in EXPORT_NAMES or not data:
-                continue
-            path = folder / f"{name}.{EXPORT_NAMES[key]}"
-            path.write_bytes(data if isinstance(data, bytes) else str(data).encode("utf-8"))
+        for path, data in todo.items():
+            with path.open("wb" if overwrite else "xb") as f:
+                f.write(data if isinstance(data, bytes) else str(data).encode("utf-8"))
             saved.append(str(path))
         fc = res.state.get("flow_check") or {}
         head = f"Saved {len(saved)} files to {folder}"
@@ -303,6 +390,8 @@ def _check() -> int:
     _, res = _run([str(sample)], "", "reconstruct")
     ok = res.graph is not None and "bpmn" in res.exports
     print(_summary(res).split("## Mermaid")[0])
+    print("Can read from:", *_input_dirs(), sep="\n  ")
+    print("Saves into:", _output_dir())
     print("MCP server check:", "OK" if ok else "FAILED")
     print("Python for the Claude Desktop config:", sys.executable)
     print("Script for the Claude Desktop config:", Path(__file__).resolve())

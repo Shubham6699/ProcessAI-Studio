@@ -86,12 +86,21 @@ All samples in [`samples/`](samples) are made up; no real company data. In the a
 | `incident_triage_flowchart.png` | An existing flowchart **picture**, redrawn as an editable model |
 | `equipment_return_checklist.txt` | Upload together with the SOP to see a **contradiction** flagged |
 
-## Privacy
+## Security and privacy
+
+**The app** (what you start from the desktop):
 
 - **Nothing is collected.** No analytics, no tracking, no accounts. Streamlit's usage statistics are switched off, and a test keeps them off.
 - **Your files never leave your computer.** The app listens only on `127.0.0.1` (this computer), and the BPMN viewer is bundled, so nothing is loaded from the internet. After installation, the app works with no internet connection.
 - Uploaded files are processed in memory, never saved or logged, and cleared automatically after 30 minutes. The **Clear** button next to *Generate flowchart* removes your files and results immediately.
 - Files are checked before reading: size and page limits, "zip bomb" and huge-image protection, and safe XML parsing.
+
+**With Claude Desktop** (the optional [MCP add-on](#use-with-claude-desktop-mcp)):
+
+- **What Claude sees:** the flowchart is still made on your computer, but the tool results (steps, quotes from your documents and the diagram) are sent to Claude as part of your chat. Use only documents you are allowed to share.
+- The server talks to Claude Desktop locally through stdin/stdout. It opens no network port, and there is no public server.
+- It needs no API key or credentials from the developer. You use your own Claude account in Claude Desktop.
+- It reads only supported document types from allowed folders (Documents, Desktop and Downloads by default), saves only into one output folder, and does not replace existing files unless told to. You can [change the folders](MCP.md#choose-the-folders).
 
 ## Use with Claude Desktop (MCP)
 
@@ -180,7 +189,7 @@ The Local AI code that is switched off in v1.0 is still tested, against a fake l
 ## Roadmap
 
 - **v1.0:** Offline rules engine, fully offline, any document type listed above.
-- **v1.1 (this release):** Use it from Claude Desktop through a local MCP server ([MCP.md](MCP.md)).
+- **v1.1 (this release):** Use it from Claude Desktop through a local MCP server ([MCP.md](MCP.md)), limited to the folders you allow (v1.1.1).
 - **v2.0 (planned):** optional **Local AI** with [Ollama](https://ollama.com), a free AI model on your own computer, to understand free-flowing text, plus **chat with your documents** with answers that quote your files. The code is already in this repository and tested, but switched off, because on normal laptops a local model still takes many minutes per document.
 
 ## License

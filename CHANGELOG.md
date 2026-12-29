@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.1 (2026-12)
+
+**Security and privacy update for the Claude Desktop add-on.** The app itself is unchanged.
+
+- The MCP server reads files only from allowed folders: Documents, Desktop and Downloads by default, plus the samples.
+  Set `PROCESSAI_INPUT_DIRS` to use other folders or just one. `..` and links cannot lead out of them.
+- `export_bpmn` saves only into `Documents/ProcessAI Studio` by default. Set `PROCESSAI_OUTPUT_DIR` to change it.
+- Only supported document types are read, so keys, scripts and programs are refused.
+- Existing exports are no longer replaced silently: `export_bpmn` stops and Claude is told to ask you first.
+- `python mcp_server.py --check` shows the allowed folders.
+- README: clearer section on what stays local and what Claude sees. `.gitignore`: more credential, log and private files.
+
+**If you update from 1.1.0:** files outside those folders, for example directly on `E:\`, are refused until you add their
+folder to `PROCESSAI_INPUT_DIRS`, and exporting straight to the Desktop needs `PROCESSAI_OUTPUT_DIR`. See [MCP.md](MCP.md).
+
 ## 1.1.0 (2026-12)
 
 **Use ProcessAI Studio from Claude Desktop (MCP server).** An optional add-on: the app and its install are unchanged.

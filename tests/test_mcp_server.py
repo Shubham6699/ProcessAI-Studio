@@ -52,7 +52,8 @@ def test_make_flowchart_returns_steps_quotes_mermaid_and_picture():
     assert any(getattr(b, "type", "") == "image" for b in res.content)
 
 
-def test_export_bpmn_writes_files(tmp_path):
+def test_export_bpmn_writes_files(tmp_path, monkeypatch):
+    monkeypatch.setenv("PROCESSAI_OUTPUT_DIR", str(tmp_path))
     res = _call("export_bpmn", {"file_paths": [SAMPLE], "out_dir": str(tmp_path)})
     assert not res.is_error, _text(res)
     bpmn = list(tmp_path.glob("*.bpmn"))
@@ -75,7 +76,7 @@ def test_explain_step_by_number_and_words():
     assert "No step matches" in missing
 
 
-@pytest.mark.parametrize("bad", [["relative.txt"], [str(ROOT / "does_not_exist.pdf")], []])
+@pytest.mark.parametrize("bad", [["relative.txt"], [str(processai.SAMPLES_DIR / "does_not_exist.pdf")], []])
 def test_bad_paths_give_clear_errors(bad):
     res = _call("make_flowchart", {"file_paths": bad})
     assert res.is_error

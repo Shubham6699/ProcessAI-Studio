@@ -13,7 +13,19 @@ venv/
 .env
 .env.*
 *.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+secrets.json
 .streamlit/secrets.toml
+claude_desktop_config.json
+.mcp.json
+
+# Local logs and private data
+*.log
+logs/
+private/
 
 # Outputs
 out/
