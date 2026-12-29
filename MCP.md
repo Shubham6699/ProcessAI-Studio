@@ -11,7 +11,7 @@ It uses the same offline engine as the app. It is an optional add-on: the app do
 | Tool | What it does |
 |---|---|
 | `make_flowchart` | Lists the steps with the quote each one came from, the arrows and conditions, the flow check, open questions, a Mermaid diagram and a picture of the BPMN flowchart |
-| `export_bpmn` | Saves `.bpmn` (BPMN 2.0, opens in Camunda, Signavio, bpmn.io ...), PNG, SVG, PDF, JSON and the evidence report. Default folder: `Documents\ProcessAI Studio\<process name>` |
+| `export_bpmn` | Saves `.bpmn` (BPMN 2.0, opens in Camunda, Signavio, bpmn.io ...), PNG, SVG, PDF, JSON and the evidence report. Default folder: `Documents\ProcessAI Studio\<process name>`. Asks before replacing files that already exist |
 | `flow_check` | Gives the **YES / NO / NEEDS VISUAL CHECK** verdict, with the reason for each check |
 | `explain_step` | Shows where one step comes from: the file, the page and the exact quote, and whether code confirmed the quote really is in the file |
 | `list_samples` | Lists the sample files that come with the app, to try it out |
@@ -19,8 +19,9 @@ It uses the same offline engine as the app. It is an optional add-on: the app do
 ## Privacy
 
 - The server runs **on your computer**. Claude Desktop starts it and talks to it through stdin/stdout. It opens no network port and needs no account or API key.
-- It reads a file only when Claude asks for it, using the full path you gave. It has the same limits as the app: 20 files, 25 MB each.
-- The flowchart is made by the **offline rules engine**. The tool results (steps, quotes, picture) are sent to Claude in your chat, like anything else you share in Claude Desktop.
+- It reads a file only when Claude asks for it, and only supported document types from the [allowed folders](#choose-the-folders). It has the same limits as the app: 20 files, 25 MB each.
+- It saves only into the allowed output folder. If a file already exists, nothing is saved and Claude is told to ask you first.
+- The flowchart is made by the **offline rules engine**. The tool results (steps, quotes, picture) are sent to Claude in your chat, like anything else you share in Claude Desktop. Use only documents you are allowed to share.
 
 ## Set it up (about 5 minutes)
 
@@ -42,7 +43,7 @@ Open a terminal **in the app folder** (the folder with `app.py`) and run:
 .venv/bin/python mcp_server.py --check
 ```
 
-The check makes a flowchart from a sample file and ends with:
+The check makes a flowchart from a sample file, shows the folders the server may use, and ends with:
 
 ```
 MCP server check: OK
@@ -85,9 +86,35 @@ Quit Claude Desktop **completely** (on Windows, also right-click the tray icon a
 - *"List the ProcessAI samples and make a flowchart from the equipment return SOP."*
 - *"Run the ProcessAI flow check on that file. Can I trust it?"*
 - *"Where does step 3 come from?"*
-- *"Export it as BPMN to my Desktop."*
+- *"Export it as BPMN into a folder called returns."*
 
 Always give Claude **full paths** to your files, such as `C:\Users\me\Documents\policy.docx`.
+
+## Choose the folders
+
+| | Default | Setting |
+|---|---|---|
+| Read from | Documents, Desktop and Downloads (the samples always work) | `PROCESSAI_INPUT_DIRS`: one or more folders, separated by `;` on Windows and `:` on macOS/Linux |
+| Save into | `Documents\ProcessAI Studio` | `PROCESSAI_OUTPUT_DIR`: one folder |
+
+Subfolders are included. A setting **replaces** the default, so list every folder you want. For the strictest setup, give one folder that holds only the documents you want to use with Claude.
+
+Add the settings as `"env"` in `claude_desktop_config.json` (mind the comma after `]`), then quit and reopen Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "processai-studio": {
+      "command": "E:\\ProcessAI-Studio\\.venv\\Scripts\\python.exe",
+      "args": ["E:\\ProcessAI-Studio\\mcp_server.py"],
+      "env": {
+        "PROCESSAI_INPUT_DIRS": "E:\\ProcessAI-Files\\Input",
+        "PROCESSAI_OUTPUT_DIR": "E:\\ProcessAI-Files\\Output"
+      }
+    }
+  }
+}
+```
 
 ## Troubleshooting
 
@@ -97,6 +124,8 @@ Always give Claude **full paths** to your files, such as `C:\Users\me\Documents\
 | `No module named 'mcp'` in the log | Step 1 was skipped or run with another Python. Run it again with `.venv\Scripts\python`, exactly as shown. |
 | `No module named 'processai'` | The `args` path must point to `mcp_server.py` inside the app folder. Do not copy the file somewhere else. |
 | "File not found" or "Use a full path" | Give Claude the complete path of the file, including the drive letter. |
+| "outside the allowed input folders" or "outside the allowed output folder" | Move the file into an allowed folder, or [add its folder](#choose-the-folders). |
+| "these files already exist" | Tell Claude to replace them, or to save into another folder. |
 | PDF/SVG/PNG flowchart files are missing | Graphviz is not installed. The BPMN files (`.bpmn`, `.bpmn.png`, `.bpmn.svg`, `.bpmn.pdf`) are still saved. Run `install.bat` again to get Graphviz. |
 
 Logs are in **Settings → Developer → processai-studio → Open Logs Folder** (Windows: `%APPDATA%\Claude\logs\mcp-server-processai-studio.log`).
